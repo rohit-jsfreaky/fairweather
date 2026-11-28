@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Fairweather: an almanac. White paper, slate ink, rain blue, a little sun. */
+:root {
+  --paper: #ffffff;
+  --wash: #f2f6f8;
+  --ink: #182630;
+  --ink-2: #3c4a55;
+  --muted: #5b6874;
+  --line: #d8e0e6;
+  --rule: #c4cfd7;
+  --rain: #2c6e9b;
+  --rain-soft: #dceaf4;
+  --storm: #173f62;
+  --sun: #b7860b;
+  --sun-soft: #fbf1d6;
+  --red: #b42318;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-rule: var(--rule);
+  --color-rain: var(--rain);
+  --color-rain-soft: var(--rain-soft);
+  --color-storm: var(--storm);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-red: var(--red);
+  --font-sans: var(--font-lato), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+}
+
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-lato), "Helvetica Neue", Arial, sans-serif; }
+::selection { background: var(--rain-soft); }
+
+@layer components {
+  .label { font-weight: 700; font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-weight: 700; font-size: 15px; padding: 8px 16px; white-space: nowrap; transition: background-color 120ms ease, border-color 120ms ease; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-rain { background: var(--rain); color: #fff; }
+  .btn-rain:hover:not(:disabled) { background: var(--storm); }
+  .btn-line { background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule); }
+  .btn-line:hover:not(:disabled) { border-color: var(--ink); }
+  .input { width: 100%; background: var(--paper); border: 1.5px solid var(--rule); border-radius: 10px; padding: 8px 12px; font-size: 15px; outline: none; transition: border-color 120ms ease; }
+  .input:focus { border-color: var(--rain); }
+}
